@@ -1,0 +1,5 @@
+{
+  "virtualization": "nested",
+  "user": "ubuntu",
+  "install": "[ ! -d '/agent/repos/ng2' ] || cd '/agent/repos/ng2' || exit $?\nif [ -f .cursor/install-android-emulator.sh ]; then bash .cursor/install-android-emulator.sh; fi"
+}
