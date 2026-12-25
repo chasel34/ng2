@@ -86,7 +86,8 @@ fun TopicAiSheetContent(state: TopicAiState, onPosition: (AiSheetPosition) -> Un
       }
     }
     if (collapsed) {
-      Row(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(16.dp)
+      Row(Modifier.align(Alignment.BottomCenter).navigationBarsPadding()
+        .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 24.dp)
         .aiShadow(AiShadow.OVERLAY, RoundedCornerShape(24.dp)).background(colors.surface, RoundedCornerShape(24.dp))
         .clickable { onPosition(AiSheetPosition.HALF) }.padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically) {
