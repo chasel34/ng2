@@ -213,10 +213,6 @@ fun BoardScreen(key: BoardKey, nav: Navigator, modifier: Modifier = Modifier) {
         headTid = headTid,
         subBoards = subBoards,
         onOpenTopic = openTopic,
-        onAiTopic = { topic ->
-          if (ai.state.value.conversationId != null) ai = aiSessions.create()
-          ai.open(com.chasel.ng2n.data.topic.TopicPageParams(topic.tid, 1, topic.favCode), null, "主题 · ${topic.subject}")
-        },
         onOpenBoard = openBoard,
         onOpenHead = { nav.push(TopicKey(tid = it, title = "版头")) },
         onRefresh = { scope.launch { deps.topicLists.refresh(listKey) } },
@@ -346,7 +342,6 @@ private fun TopicListBody(
   headTid: Long?,
   subBoards: List<SubBoard>,
   onOpenTopic: (Topic) -> Unit,
-  onAiTopic: (Topic) -> Unit,
   onOpenBoard: (Board) -> Unit,
   onOpenHead: (Long) -> Unit,
   onRefresh: () -> Unit,
@@ -441,7 +436,7 @@ private fun TopicListBody(
         key = { index -> rows[index].topic.tid },
         contentType = { "topic" },
       ) { index ->
-        TopicRow(rows[index], onOpenTopic, onAi = onAiTopic)
+        TopicRow(rows[index], onOpenTopic)
       }
       tailPlaceholders(placeholders)
       item(key = ListKeys.FOOTER, contentType = "footer") {

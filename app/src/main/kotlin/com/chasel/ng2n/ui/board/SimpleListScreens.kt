@@ -99,10 +99,6 @@ fun HotTopicsScreen(key: BoardKey, nav: Navigator, modifier: Modifier = Modifier
   val aiSessions = com.chasel.ng2n.ui.ai.rememberAiSessions()
   var ai by remember { mutableStateOf(aiSessions.create()) }
   val aiState by ai.state.collectAsStateWithLifecycle()
-  val onAiTopic: (Topic) -> Unit = { topic ->
-    if (ai.state.value.conversationId != null) ai = aiSessions.create()
-    ai.open(com.chasel.ng2n.data.topic.TopicPageParams(topic.tid, 1, topic.favCode), null, "主题 · ${topic.subject}")
-  }
 
   val hotKey = HotTopicsRepository.Key(boardId = key.id, kind = key.kind)
   val all by deps.hotTopics.states.collectAsStateWithLifecycle()
@@ -180,7 +176,7 @@ fun HotTopicsScreen(key: BoardKey, nav: Navigator, modifier: Modifier = Modifier
             key = { index -> rows[index].topic.tid },
             contentType = { "topic" },
           ) { index ->
-            TopicRow(rows[index], onAi = onAiTopic, onClick = { topic: Topic ->
+            TopicRow(rows[index], onClick = { topic: Topic ->
               nav.push(TopicKey(tid = topic.tid, title = topic.subject, fav = topic.favCode))
             })
           }
@@ -201,10 +197,6 @@ fun RecommendScreen(key: BoardKey, nav: Navigator, modifier: Modifier = Modifier
   val aiSessions = com.chasel.ng2n.ui.ai.rememberAiSessions()
   var ai by remember { mutableStateOf(aiSessions.create()) }
   val aiState by ai.state.collectAsStateWithLifecycle()
-  val onAiTopic: (Topic) -> Unit = { topic ->
-    if (ai.state.value.conversationId != null) ai = aiSessions.create()
-    ai.open(com.chasel.ng2n.data.topic.TopicPageParams(topic.tid, 1, topic.favCode), null, "主题 · ${topic.subject}")
-  }
 
   val listKey = TopicListRepository.Key(
     boardId = key.id,
@@ -298,7 +290,7 @@ fun RecommendScreen(key: BoardKey, nav: Navigator, modifier: Modifier = Modifier
             key = { index -> rows[index].topic.tid },
             contentType = { "topic" },
           ) { index ->
-            TopicRow(rows[index], onAi = onAiTopic, onClick = { topic: Topic ->
+            TopicRow(rows[index], onClick = { topic: Topic ->
               val shortcut = topic.shortcut
               val jumpUrl = topic.jumpUrl
               when {
