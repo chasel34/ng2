@@ -86,14 +86,17 @@ fun TopicAiSheetContent(state: TopicAiState, onPosition: (AiSheetPosition) -> Un
       }
     }
     if (collapsed) {
+      // 两侧留出加号的 20.dp 边距、50.dp 宽度和 8.dp 间距，避免胶囊盖住按钮。
+      val fabClearance = Spacing.xl + 50.dp + Spacing.sm
       Row(Modifier.align(Alignment.BottomCenter).navigationBarsPadding()
-        .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 24.dp)
+        .padding(start = fabClearance, top = 16.dp, end = fabClearance, bottom = 24.dp)
         .aiShadow(AiShadow.OVERLAY, RoundedCornerShape(24.dp)).background(colors.surface, RoundedCornerShape(24.dp))
         .clickable { onPosition(AiSheetPosition.HALF) }.padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically) {
         AppIcon(Ng2nIcon.AUTO_AWESOME, colors.primary, 16.dp)
         Spacer(Modifier.width(6.dp))
-        Text("AI · ${state.turns.lastOrNull()?.status.orEmpty()}", color = colors.primary, maxLines = 1)
+        Text("AI · ${state.turns.lastOrNull()?.status.orEmpty()}", color = colors.primary, maxLines = 1,
+          overflow = TextOverflow.Ellipsis)
       }
       return@BoxWithConstraints
     }
