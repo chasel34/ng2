@@ -93,4 +93,12 @@ class AttachmentUrlsTest {
     assertEquals("image/jpeg", urls.imageMimeType("noextension"))
     assertEquals("image/jpeg", urls.imageMimeType(".hidden"))
   }
+
+  @Test
+  fun `gif mp4 地址按动图识别 查询串不影响`() {
+    assertEquals(true, urls.isGifMp4Url("$base/mon_202612/26/a.gif.mp4"))
+    assertEquals(true, urls.isGifMp4Url("$base/a.GIF.MP4?foo=1"))
+    assertEquals(false, urls.isGifMp4Url("$base/a.mp4"))
+    assertEquals(false, urls.isGifMp4Url("$base/a.gif"))
+  }
 }

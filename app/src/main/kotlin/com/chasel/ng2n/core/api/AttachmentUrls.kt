@@ -19,6 +19,8 @@ interface AttachmentUrls {
   fun imageFileName(url: String): String
 
   fun imageMimeType(fileName: String): String
+
+  fun isGifMp4Url(url: String): Boolean
 }
 
 data class AttachmentUrlOptions(val base: String, val postedAt: Long? = null)
@@ -44,4 +46,7 @@ object DefaultAttachmentUrls : AttachmentUrls {
 
   override fun imageMimeType(fileName: String): String =
     com.chasel.ng2n.core.api.imageMimeType(fileName)
+
+  override fun isGifMp4Url(url: String): Boolean =
+    com.chasel.ng2n.core.api.isGifMp4Url(url)
 }

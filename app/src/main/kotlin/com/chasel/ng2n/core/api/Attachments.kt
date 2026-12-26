@@ -105,6 +105,11 @@ private fun hashOf(value: String): String {
   return java.lang.Long.toString(hash, 36)
 }
 
+fun isGifMp4Url(url: String): Boolean {
+  val path = url.split(QUERY_OR_HASH).firstOrNull() ?: url
+  return path.endsWith(".gif.mp4", ignoreCase = true)
+}
+
 fun attachmentUrl(src: String, needsAttachBase: Boolean, base: String, postedAt: Long? = null): String {
   if (!needsAttachBase) return rehostLegacyAttachment(src, base)
 

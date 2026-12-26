@@ -100,4 +100,12 @@ class FloorImagesTest {
   fun `没有图时给空表`() {
     assertEquals(emptyList(), collect("纯文字"))
   }
+
+  @Test
+  fun `gif mp4 不计入楼层图片`() {
+    assertEquals(
+      emptyList(),
+      collect("[img]./mon_202612/26/a.gif.mp4[/img]"),
+    )
+  }
 }

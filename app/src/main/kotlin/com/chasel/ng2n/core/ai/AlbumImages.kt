@@ -38,7 +38,7 @@ fun albumImageUrls(
 const val ATTACHMENT_IMAGE_KIND: String = "img"
 
 // 楼层图片口径：正文内联图（含相册）按出现顺序在前，图片附件在后，按最终地址去重。
-// 论坛阅读与 AI 资料共用这一份实现，两边的张数不会出现差异。
+// `.gif.mp4` 是转码动图，不计入图片。论坛阅读与 AI 资料共用这一份实现，两边的张数不会出现差异。
 fun floorImageUrls(
   nodes: List<BBCodeNode>,
   attachments: List<FloorAttachment>,
@@ -48,12 +48,19 @@ fun floorImageUrls(
   val collected = LinkedHashSet<String>()
   fun visit(list: List<BBCodeNode>) {
     for (node in list) when (node) {
-      is ImageNode -> collected += urls.attachmentUrl(node, options)
-      is AlbumNode -> collected += albumImageUrls(node.value, options, urls)
+      is ImageNode -> {
+        val url = urls.attachmentUrl(node, options)
+        if (!urls.isGifMp4Url(url)) collected += url
+      }
+      is AlbumNode -> collected += albumImageUrls(node.value, options, urls).filterNot(urls::isGifMp4Url)
       else -> for (children in childNodeLists(node)) visit(children)
     }
   }
   visit(nodes)
-  for (attachment in attachments) if (attachment.kind == ATTACHMENT_IMAGE_KIND) collected += attachment.url
+  for (attachment in attachments) {
+    if (attachment.kind == ATTACHMENT_IMAGE_KIND && !urls.isGifMp4Url(attachment.url)) {
+      collected += attachment.url
+    }
+  }
   return collected.toList()
 }

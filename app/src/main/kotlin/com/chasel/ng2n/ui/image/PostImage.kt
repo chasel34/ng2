@@ -33,6 +33,7 @@ import coil3.compose.AsyncImage
 import coil3.request.CachePolicy
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import com.chasel.ng2n.core.api.isGifMp4Url
 import com.chasel.ng2n.core.local.INITIAL_IMAGE_ASPECT
 import com.chasel.ng2n.core.local.ImagePlan
 import com.chasel.ng2n.core.local.ImagePolicy
@@ -73,6 +74,11 @@ fun PostImage(
       text = "移动网络 · 点击显示图片",
       modifier = modifier.clickable { revealed = true },
     )
+    return
+  }
+
+  if (isGifMp4Url(url)) {
+    GifMp4Player(url = url, modifier = modifier)
     return
   }
 
@@ -135,7 +141,7 @@ fun PostImage(
 }
 
 @Composable
-private fun PlaceholderRow(text: String, modifier: Modifier = Modifier) {
+internal fun PlaceholderRow(text: String, modifier: Modifier = Modifier) {
   val border = MaterialTheme.colorScheme.outlineVariant
   val shape = RoundedCornerShape(10.dp)
   Box(

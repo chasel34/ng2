@@ -56,6 +56,7 @@ import coil3.compose.AsyncImage
 import coil3.request.CachePolicy
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import com.chasel.ng2n.core.api.isGifMp4Url
 import com.chasel.ng2n.core.local.ImagePolicy
 import com.chasel.ng2n.data.ImageSaver
 import com.chasel.ng2n.di.ImageModule
@@ -262,6 +263,16 @@ private fun ViewerPage(
   zoom: ZoomState?,
   scope: CoroutineScope,
 ) {
+  if (isGifMp4Url(url)) {
+    Box(
+      modifier = Modifier.fillMaxSize(),
+      contentAlignment = Alignment.Center,
+    ) {
+      GifMp4Player(url = url, modifier = Modifier.fillMaxWidth())
+    }
+    return
+  }
+
   val context = LocalContext.current
   var loading by remember(url) { mutableStateOf(true) }
   var imageAspect by remember(url) { mutableStateOf(0f) }
