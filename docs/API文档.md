@@ -229,7 +229,7 @@ POST read.php?tid=<tid>&page=<N>[&fav=<fav码>][&pid=<pid>][&authorid=<uid>][&op
 
 **响应**：`__T` 主题信息、`__R` 楼层列表、`__U` 用户表（含 `__GROUPS` 用户组）、`__F` 版块名、`__ROWS` 回复总数、`__GLOBAL._ATTACH_BASE_VIEW`（**附件图片域名**，取 `/` 分隔第一段，用于拼相对路径 `[img]`——见 0.1 节，别再硬编码图片域名）。
 
-楼层字段：`pid` `tid` `fid` `lou`(楼层号) `authorid` `content`(BBCode) `postdatetimestamp`/`postdate` `score`(赞数) `score_2` `alterinfo`(非空=被编辑) `vote`(投票原始串，`~` 分隔 kv) `from_client`(发帖设备) `"17"`(热门回复 pid 逗号串，仅 JSON)；子节点 `hotreply`(热门回复，仅主楼) `comment`(贴条) `attachs`(附件：`attachurl`/`size`/`type`，`thumb=="1"` 时缩略图加 `.thumb.jpg`)。
+楼层字段：`pid` `tid` `fid` `lou`(楼层号) `authorid` `content`(BBCode) `postdatetimestamp`/`postdate` `score`(赞数) `score_2` `alterinfo`(非空=被编辑) `vote`(投票原始串，`~` 分隔 kv) `from_client`(发帖设备) `"17"`(热门回复 pid 逗号串，仅 JSON)；子节点 `hotreply`(热门回复，仅主楼) `comment`(贴条) `attachs`(附件：`attachurl`/`size`/`type`，`thumb=="1"` 时缩略图加 `.thumb.jpg`)。GIF 上传后常见 `type=app_video`、文件名 `*.gif.mp4`，正文用 `[img]` 引用同一地址。
 
 用户字段：`uid` `username` `avatar`(可能是 JSON 串，需抠出第一个 http URL) `regdate` `postnum`/`posts` `fame`/`rvrc`(显示时÷10) `signature`/`sign` `buffs`(含 `105`/`117`=禁言) `ipLoc` `yz`(`-1`=被 nuke) `mute_time`。
 

@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.chasel.ng2n.core.api.FloorAttachment
+import com.chasel.ng2n.core.api.isGifMp4Url
 import com.chasel.ng2n.core.api.FloorClient
 import com.chasel.ng2n.core.api.RecommendAction
 import com.chasel.ng2n.core.api.RecommendMark
@@ -61,6 +62,7 @@ import com.chasel.ng2n.ui.bbcode.BBCodeCallbacks
 import com.chasel.ng2n.ui.bbcode.BBCodeContent
 import com.chasel.ng2n.ui.bbcode.CommentStrip
 import com.chasel.ng2n.ui.bbcode.SignatureBlock
+import com.chasel.ng2n.ui.image.GifMp4Player
 import com.chasel.ng2n.ui.common.Motion
 import com.chasel.ng2n.ui.theme.AVATAR_BASE_SIZE
 import com.chasel.ng2n.ui.theme.LocalNg2nColors
@@ -427,28 +429,35 @@ private fun AttachmentGrid(
         }
 
         files.forEach { attachment ->
-          Row(
-            modifier = Modifier
-              .padding(top = 7.dp)
-              .fillMaxWidth()
-              .clip(RoundedCornerShape(Radius.md))
-              .background(colors.surface2)
-              .clickable { onOpenFile(attachment.url) }
-              .padding(horizontal = Spacing.md, vertical = Spacing.sm),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-          ) {
-            DownloadIcon(tint = colors.link, size = 16.dp)
-            Text(
-              text = attachment.name ?: attachment.url,
-              maxLines = 1,
-              overflow = TextOverflow.Ellipsis,
-              fontSize = Typo.listMeta.size,
-              color = colors.link,
-              modifier = Modifier.weight(1f),
+          if (isGifMp4Url(attachment.url)) {
+            GifMp4Player(
+              url = attachment.url,
+              modifier = Modifier.padding(top = 7.dp),
             )
-            attachment.sizeKb?.let {
-              Text(formatSize(it), fontSize = Typo.meta.size, color = colors.meta)
+          } else {
+            Row(
+              modifier = Modifier
+                .padding(top = 7.dp)
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(Radius.md))
+                .background(colors.surface2)
+                .clickable { onOpenFile(attachment.url) }
+                .padding(horizontal = Spacing.md, vertical = Spacing.sm),
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+            ) {
+              DownloadIcon(tint = colors.link, size = 16.dp)
+              Text(
+                text = attachment.name ?: attachment.url,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                fontSize = Typo.listMeta.size,
+                color = colors.link,
+                modifier = Modifier.weight(1f),
+              )
+              attachment.sizeKb?.let {
+                Text(formatSize(it), fontSize = Typo.meta.size, color = colors.meta)
+              }
             }
           }
         }
