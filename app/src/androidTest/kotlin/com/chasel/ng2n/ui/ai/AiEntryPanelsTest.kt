@@ -60,24 +60,16 @@ class AiEntryPanelsTest {
     screenshot("floor")
   }
 
-  @Test fun topicRowAiButtonStartsAnalysisWithoutOpeningTopic() {
+  @Test fun topicRowOpensTopicWithoutInlineAiButton() {
     val topic = Topic(42, subject = "讨论", author = "甲")
     var topicOpens = 0
-    var aiOpens = 0
-    val active = mutableStateOf(false)
     compose.setContent { Ng2nTheme {
-      if (!active.value) TopicRow(buildTopicRows(listOf(topic), LocalNg2nColors.current, LocalNg2nTitleColors.current).single(),
-        { topicOpens++ }, onAi = { aiOpens++; active.value = true })
-      else TopicAiSheetContent(TopicAiState(visible = true, title = "主题 · 讨论", steps = listOf(ReadingStep("第 1 页", true)),
-        context = buildTopicContext(first, first).copy(ranges = listOf(AiReadingRow("第 1 页", "4 楼"), AiReadingRow("热门回复", "0 条"), imageReadingRow(emptyList(), null)))),
-        {}, {}, {}, {}, {}, {}, {})
+      TopicRow(buildTopicRows(listOf(topic), LocalNg2nColors.current, LocalNg2nTitleColors.current).single(),
+        { topicOpens++ })
     } }
-    compose.onNodeWithContentDescription("AI 分析主题").performClick()
-    compose.runOnIdle { assertEquals(1, aiOpens); assertEquals(0, topicOpens) }
-    compose.onNodeWithText("第 1 页").assertIsDisplayed()
-    compose.onNodeWithText("热门回复").assertIsDisplayed()
-    compose.onNodeWithText("事实核查").assertIsDisplayed()
-    compose.onNodeWithText("查找前情").assertDoesNotExist()
+    compose.onNodeWithContentDescription("AI 分析主题").assertDoesNotExist()
+    compose.onNodeWithText("讨论").performClick()
+    compose.runOnIdle { assertEquals(1, topicOpens) }
     screenshot("list-topic")
   }
 
