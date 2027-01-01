@@ -38,13 +38,16 @@ fun overshootLimit(containerExtent: Float): Float = max(0f, containerExtent) * M
 
 fun clampRawPan(value: Float, bound: Float, limit: Float): Float {
   if (value.isNaN()) return 0f
-  val edge = max(0f, bound) + max(0f, limit)
+  val edgeBound = max(0f, bound)
+  if (edgeBound <= 0f) return 0f
+  val edge = edgeBound + max(0f, limit)
   return value.coerceIn(-edge, edge)
 }
 
 fun rubberBand(value: Float, bound: Float, limit: Float): Float {
   if (value.isNaN()) return 0f
   val edge = max(0f, bound)
+  if (edge <= 0f) return 0f
   val cap = max(0f, limit)
   val over = (abs(value) - edge).coerceAtMost(FINITE_OVERSHOOT_CEILING)
   if (over <= 0f) return value
