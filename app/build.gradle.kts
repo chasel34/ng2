@@ -19,8 +19,8 @@ android {
     applicationId = "com.chasel.ng2"
     minSdk = libs.versions.minSdk.get().toInt()
     targetSdk = libs.versions.targetSdk.get().toInt()
-    versionCode = 8
-    versionName = "0.3.2"
+    versionCode = 9
+    versionName = "0.3.3"
 
     testInstrumentationRunner = if (koogReleaseSmoke) {
       "com.chasel.ng2n.ai.KoogSmokeInstrumentation"
