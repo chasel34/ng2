@@ -99,6 +99,40 @@ class ImageZoomMathTest {
   }
 
   @Test
+  fun `宽度刚好铺满时横向拖不动_斜向滑动也不横移`() {
+    val aspect = 0.25f
+    val bounds = panBounds(viewW, viewH, aspect, 1f)
+    assertEquals(0f, bounds.x, 0.01f)
+    assertTrue(bounds.y > 0f)
+    val limitX = overshootLimit(viewW)
+    val limitY = overshootLimit(viewH)
+    var rawX = 0f
+    var rawY = 0f
+    repeat(20) {
+      rawX = nextRawPan(rawX, 0f, 1f, 48f, bounds.x, limitX)
+      rawY = nextRawPan(rawY, 0f, 1f, 36f, bounds.y, limitY)
+      assertEquals(0f, rawX, 0.01f)
+      assertEquals(0f, rubberBand(rawX, bounds.x, limitX), 0.01f)
+    }
+    assertTrue(rawY > 0f)
+    assertEquals(0f, displayed(viewW, raw = 1e6f, bound = bounds.x), 0.01f)
+    assertEquals(0f, displayed(viewW, raw = -1e6f, bound = bounds.x), 0.01f)
+    assertEquals(0f, clampRawPan(240f, bounds.x, limitX), 0.01f)
+    assertEquals(0f, rubberBand(240f, bounds.x, limitX), 0.01f)
+  }
+
+  @Test
+  fun `放大后图宽超过屏幕仍可横向拖动`() {
+    val aspect = 0.25f
+    val bounds = panBounds(viewW, viewH, aspect, DOUBLE_TAP_SCALE)
+    assertTrue(bounds.x > 0f)
+    val limitX = overshootLimit(viewW)
+    val raw = nextRawPan(0f, 0f, 1f, 80f, bounds.x, limitX)
+    assertEquals(80f, raw, 0.01f)
+    assertEquals(80f, rubberBand(raw, bounds.x, limitX), 0.01f)
+  }
+
+  @Test
   fun `放大之后的上界就是边缘对齐`() {
     val aspect = 0.75f
     val scale = DOUBLE_TAP_SCALE
@@ -238,9 +272,9 @@ class ImageZoomMathTest {
       bound = panBounds(viewW, viewH, aspect, 1f).x,
       limit = limit,
     )
-    assertTrue(abs(raw) <= limit + 0.01f, "缩小后残留位移 $raw")
+    assertEquals(0f, raw, 0.01f, "缩小后残留位移 $raw")
     val ratio = visibleRatio(viewW, viewH, aspect, 1f, rubberBand(raw, 0f, limit), 0f)
-    assertTrue(ratio > minVisibleRatio, "缩回适配档位后只剩 $ratio")
+    assertEquals(1f, ratio, 0.001f, "缩回适配档位后只剩 $ratio")
   }
 
   @Test
